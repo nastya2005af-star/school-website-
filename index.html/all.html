@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Школа будущего - Современное образование</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-white min-h-screen">
+
+  <!-- HEADER -->
+  <header class="fixed top-0 left-0 right-0 bg-white shadow-md z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <!-- Логотип -->
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="scrollToSection('home')">
+          <div class="bg-gradient-to-br from-blue-600 to-cyan-500 p-2 rounded-lg">
+            <i data-lucide="graduation-cap" class="w-8 h-8 text-white"></i>
+          </div>
+          <div>
+            <h1 class="text-2xl font-bold text-gray-900">Школа №1</h1>
+            <p class="text-xs text-gray-600">Образование будущего</p>
+          </div>
+        </div>
+
+        <!-- Меню для компьютеров -->
+        <nav id="desktop-menu" class="hidden md:flex space-x-1">
+          <!-- Кнопки подставятся через JS -->
+        </nav>
+
+        <!-- Бургер-кнопка -->
+        <button id="menu-toggle" class="md:hidden p-2 rounded-lg hover:bg-gray-100">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобильное меню -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+      <nav class="px-4 py-4 space-y-2" id="mobile-nav">
+        <!-- Пункты добавятся через JS -->
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO СЕКЦИЯ -->
+    <section id="home">
+      <div class="relative bg-gradient-to-br from-blue-600 via-blue-700 to-cyan-600 text-white pt-32 pb-20">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDEzNGgxMnYxMkgzNnpNNiAzNGgxMnYxMkg2eiIvPjwvZz48L2c+PC9zdmc+')] opacity-10"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+              Добро пожаловать в<br />
+              <span class="bg-gradient-to-r from-cyan-300 to-blue-300 bg-clip-text text-transparent">
+                Школу будущего
+              </span>
+            </h2>
+            <p class="text-xl md:text-2xl text-blue-100 mb-8 max-w-3xl mx-auto">
+              Современное образование, индивидуальный подход и всестороннее развитие личности
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+              <button class="bg-white text-blue-600 px-8 py-4 rounded-xl font-semibold hover:bg-blue-50 transition-all duration-200 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                Подать заявку
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+              </button>
+              <button class="bg-blue-800 bg-opacity-50 backdrop-blur-sm text-white px-8 py-4 rounded-xl font-semibold hover:bg-opacity-70 transition-all duration-200 border-2 border-white border-opacity-20">
+                Виртуальный тур
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16">
+            <div class="bg-white bg-opacity-10 backdrop-blur-md rounded-2xl p-8 border border-white border-opacity-20 hover:bg-opacity-20 transition-all duration-300 transform hover:-translate-y-1">
+              <div class="bg-white bg-opacity-20 w-16 h-16 rounded-xl flex items-center justify-center mb-4">
+                <i data-lucide="award" class="w-8 h-8"></i>
+              </div>
+              <h3 class="text-2xl font-bold mb-2">30+ лет</h3>
+              <p class="text-blue-100">Опыта в образовании</p>
+            </div>
+
+            <div class="bg-white bg-opacity-10 backdrop-blur-md rounded-2xl p-8 border border-white border-opacity-20 hover:bg-opacity-20 transition-all duration-300 transform hover:-translate-y-1">
+              <div class="bg-white bg-opacity-20 w-16 h-16 rounded-xl flex items-center justify-center mb-4">
+                <i data-lucide="users" class="w-8 h-8"></i>
+              </div>
+              <h3 class="text-2xl font-bold mb-2">850+</h3>
+              <p class="text-blue-100">Активных учеников</p>
+            </div>
+
+            <div class="bg-white bg-opacity-10 backdrop-blur-md rounded-2xl p-8 border border-white border-opacity-20 hover:bg-opacity-20 transition-all duration-300 transform hover:-translate-y-1">
+              <div class="bg-white bg-opacity-20 w-16 h-16 rounded-xl flex items-center justify-center mb-4">
+                <i data-lucide="book-open" class="w-8 h-8"></i>
+              </div>
+              <h3 class="text-2xl font-bold mb-2">50+</h3>
+              <p class="text-blue-100">Образовательных программ</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT СЕКЦИЯ -->
+    <section id="about" class="py-20 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">О нашей школе</h2>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+            Мы создаем условия для всестороннего развития личности и раскрытия потенциала каждого ученика
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16" id="values-container">
+          <!-- Карточки подставятся через JS -->
+        </div>
+
+        <div class="bg-gradient-to-br from-blue-600 to-cyan-600 rounded-3xl p-8 md:p-12 text-white">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div>
+              <h3 class="text-3xl md:text-4xl font-bold mb-4">Наша миссия</h3>
+              <p class="text-blue-100 text-lg leading-relaxed mb-6">
+                Мы стремимся создать образовательную среду, где каждый ученик сможет раскрыть свой потенциал,
+                развить критическое мышление и творческие способности, получить качественные знания и навыки
+                для успешной жизни в современном мире.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-white bg-opacity-10 backdrop-blur-md rounded-xl p-6 border border-white border-opacity-20">
+                <div class="text-4xl font-bold mb-1">98%</div>
+                <div class="text-blue-100 text-sm">Поступление в ВУЗы</div>
+              </div>
+              <div class="bg-white bg-opacity-10 backdrop-blur-md rounded-xl p-6 border border-white border-opacity-20">
+                <div class="text-4xl font-bold mb-1">45</div>
+                <div class="text-blue-100 text-sm">Призёров олимпиад</div>
+              </div>
+              <div class="bg-white bg-opacity-10 backdrop-blur-md rounded-xl p-6 border border-white border-opacity-20">
+                <div class="text-4xl font-bold mb-1">111</div>
+                <div class="text-blue-100 text-sm">Средний балл ЕНТ</div>
+              </div>
+              <div class="bg-white bg-opacity-10 backdrop-blur-md rounded-xl p-6 border border-white border-opacity-20">
+                <div class="text-4xl font-bold mb-1">15</div>
+                <div class="text-blue-100 text-sm">Лет лидерства</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMS СЕКЦИЯ -->
+    <section id="programs" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Образовательные программы</h2>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+            Широкий выбор программ для развития талантов и интересов каждого ученика
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="programs-container">
+          <!-- Карточки программ подставятся через JS -->
+        </div>
+
+        <div class="mt-16 bg-gray-50 rounded-3xl p-8 md:p-12 border border-gray-200">
+          <div class="text-center max-w-3xl mx-auto">
+            <h3 class="text-3xl font-bold text-gray-900 mb-4">Дополнительное образование</h3>
+            <p class="text-lg text-gray-600 mb-8">
+              Более 30 кружков и секций: спортивные секции, шахматы, журналистика, киностудия,
+              научные клубы и многое другое. Каждый ребенок найдет занятие по интересам.
+            </p>
+            <button class="bg-gradient-to-r from-blue-600 to-cyan-600 text-white px-8 py-4 rounded-xl font-semibold hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5">
+              Посмотреть все направления
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY СЕКЦИЯ -->
+    <section id="gallery" class="py-20 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Наша школа</h2>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+            Современная инфраструктура и комфортная среда для обучения и развития
+          </p>
+        </div>
+
+        <div id="gallery-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Карточки будут добавлены через JS -->
+        </div>
+
+        <div class="mt-16 text-center">
+          <p class="text-gray-600 mb-6">Хотите увидеть нашу школу вживую?</p>
+          <button class="bg-gradient-to-r from-blue-600 to-cyan-600 text-white px-8 py-4 rounded-xl font-semibold hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5">
+            Записаться на экскурсию
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEACHERS СЕКЦИЯ -->
+    <section id="teachers" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Наши педагоги</h2>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+            Команда профессионалов с большим опытом и искренней любовью к своему делу
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16" id="teachers-container">
+          <!-- Карточки преподавателей подставятся через JS -->
+        </div>
+
+        <div class="bg-gradient-to-br from-gray-50 to-blue-50 rounded-3xl p-8 md:p-12 border border-gray-200">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div>
+              <div class="bg-white w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <i data-lucide="graduation-cap" class="w-10 h-10 text-blue-600"></i>
+              </div>
+              <div class="text-4xl font-bold text-gray-900 mb-2">85+</div>
+              <div class="text-gray-600">Педагогов</div>
+            </div>
+            <div>
+              <div class="bg-white w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <i data-lucide="award" class="w-10 h-10 text-blue-600"></i>
+              </div>
+              <div class="text-4xl font-bold text-gray-900 mb-2">32</div>
+              <div class="text-gray-600">Высшая категория</div>
+            </div>
+            <div>
+              <div class="bg-white w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <i data-lucide="book-open" class="w-10 h-10 text-blue-600"></i>
+              </div>
+              <div class="text-4xl font-bold text-gray-900 mb-2">18</div>
+              <div class="text-gray-600">Лет средний стаж</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWS СЕКЦИЯ -->
+    <section id="news" class="py-20 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Новости и события</h2>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+            Следите за последними событиями и достижениями нашей школы
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16" id="news-container">
+          <!-- Карточки новостей подставятся через JS -->
+        </div>
+
+        <div class="text-center">
+          <button class="bg-gradient-to-r from-blue-600 to-cyan-600 text-white px-8 py-4 rounded-xl font-semibold hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5">
+            Показать все новости
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT СЕКЦИЯ -->
+    <section id="contact" class="py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Контакты</h2>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+            Свяжитесь с нами удобным для вас способом
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div>
+            <div class="space-y-6 mb-8">
+
+              <div class="flex gap-4">
+                <div class="bg-gradient-to-br from-blue-500 to-cyan-500 w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="map-pin" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-gray-900 mb-1">Адрес</h3>
+                  <p class="text-gray-600">г. Караганда, ул. Академическая, д. 9</p>
+                </div>
+              </div>
+
+              <div class="flex gap-4">
+                <div class="bg-gradient-to-br from-blue-500 to-cyan-500 w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="phone" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-gray-900 mb-1">Телефон</h3>
+                  <p class="text-gray-600">+7 (708) 123-45-67</p>
+                  <p class="text-gray-600">+7 (771) 123-45-68</p>
+                </div>
+              </div>
+
+              <div class="flex gap-4">
+                <div class="bg-gradient-to-br from-blue-500 to-cyan-500 w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="mail" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-gray-900 mb-1">Email</h3>
+                  <p class="text-gray-600">info@school1.kz</p>
+                  <p class="text-gray-600">director@school1.kz</p>
+                </div>
+              </div>
+
+              <div class="flex gap-4">
+                <div class="bg-gradient-to-br from-blue-500 to-cyan-500 w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="clock" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-gray-900 mb-1">Режим работы</h3>
+                  <p class="text-gray-600">Понедельник - Пятница: 8:00 - 18:00</p>
+                  <p class="text-gray-600">Суббота: 9:00 - 15:00</p>
+                  <p class="text-gray-600">Воскресенье: выходной</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-8 border border-blue-100">
+              <h3 class="text-2xl font-bold text-gray-900 mb-4">Приемная комиссия</h3>
+              <p class="text-gray-600 mb-4">Запись на собеседование и экскурсию по школе</p>
+              <p class="text-lg font-semibold text-blue-600">+7 (708) 123-45-69</p>
+              <p class="text-gray-600 mt-2">admission@school1.kz</p>
+            </div>
+          </div>
+
+          <div>
+            <form class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+              <h3 class="text-2xl font-bold text-gray-900 mb-6">Напишите нам</h3>
+
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Ваше имя</label>
+                  <input type="text" placeholder="Иван Иванов"
+                         class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all" />
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                  <input type="email" placeholder="example@mail.ru"
+                         class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all" />
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Телефон</label>
+                  <input type="tel" placeholder="+7 (___) ___-__-__"
+                         class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all" />
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Сообщение</label>
+                  <textarea rows="5" placeholder="Ваше сообщение..."
+                            class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all resize-none"></textarea>
+                </div>
+
+                <button type="submit"
+                        class="w-full bg-gradient-to-r from-blue-600 to-cyan-600 text-white py-4 rounded-xl font-semibold hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5">
+                  Отправить сообщение
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+<div class="mt-16 rounded-2xl overflow-hidden shadow-lg border border-gray-200">
+  <div id="map" class="h-96"></div>
+</div>
+
+<script>
+  // Функция для загрузки Яндекс.Карт
+  function initMap() {
+    // Создаем карту
+    const map = new ymaps.Map('map', {
+      center: [49.8023, 73.0876], // Координаты Караганды
+      zoom: 15,
+      controls: ['zoomControl', 'fullscreenControl']
+    });
+
+    // Добавляем метку
+    const placemark = new ymaps.Placemark([49.8023, 73.0876], {
+      balloonContent: 'Школа №1<br>г. Караганда, ул. Академическая, д. 9'
+    }, {
+      iconLayout: 'default#image',
+      iconImageHref: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHZpZXdCb3g9IjAgMCAzMCAzMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSIxNSIgY3k9IjE1IiByPSIxMiIgZmlsbD0iIzNiODJmNiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=',
+      iconImageSize: [30, 30],
+      iconImageOffset: [-15, -15]
+    });
+
+    map.geoObjects.add(placemark);
+  }
+
+  // Загружаем API Яндекс.Карт
+  const script = document.createElement('script');
+  script.src = 'https://api-maps.yandex.ru/2.1/?apikey=ваш_ключ&lang=ru_RU';
+  script.onload = function() {
+    ymaps.ready(initMap);
+  };
+  document.head.appendChild(script);
+</script>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-white pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+
+        <div>
+          <div class="flex items-center space-x-3 mb-6">
+            <div class="bg-gradient-to-br from-blue-600 to-cyan-500 p-2 rounded-lg">
+              <i data-lucide="graduation-cap" class="w-8 h-8 text-white"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold">Школа №1</h3>
+              <p class="text-sm text-gray-400">Образование будущего</p>
+            </div>
+          </div>
+          <p class="text-gray-400 leading-relaxed">
+            Современная школа с 30-летней историей, которая создает условия для развития талантов каждого ученика.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-lg font-bold mb-6">Разделы</h4>
+          <ul class="space-y-3">
+            <li><a href="#about" class="text-gray-400 hover:text-white transition-colors">О школе</a></li>
+            <li><a href="#programs" class="text-gray-400 hover:text-white transition-colors">Программы</a></li>
+            <li><a href="#teachers" class="text-gray-400 hover:text-white transition-colors">Педагоги</a></li>
+            <li><a href="#news" class="text-gray-400 hover:text-white transition-colors">Новости</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-lg font-bold mb-6">Информация</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Документы</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Расписание</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Электронный дневник</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Вакансии</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-lg font-bold mb-6">Контакты</h4>
+          <ul class="space-y-3 mb-6">
+            <li class="text-gray-400">г. Караганда, ул. Академическая, д. 9</li>
+            <li class="text-gray-400">+7 (708) 123-45-67</li>
+            <li class="text-gray-400">info@school1.kz</li>
+          </ul>
+          <div class="flex gap-3">
+            <a href="#" class="bg-gray-800 w-10 h-10 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-colors">
+              <i data-lucide="facebook" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="bg-gray-800 w-10 h-10 rounded-lg flex items-center justify-center hover:bg-pink-600 transition-colors">
+              <i data-lucide="instagram" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="bg-gray-800 w-10 h-10 rounded-lg flex items-center justify-center hover:bg-red-600 transition-colors">
+              <i data-lucide="youtube" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="bg-gray-800 w-10 h-10 rounded-lg flex items-center justify-center hover:bg-blue-500 transition-colors">
+              <i data-lucide="mail" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-800 pt-8">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+          <p class="text-gray-400 text-sm">
+            © 2025 Школа №1. Все права защищены.
+          </p>
+          <div class="flex gap-6 text-sm">
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">Политика конфиденциальности</a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors">Пользовательское соглашение</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ========== HEADER NAVIGATION ==========
+    const menuItems = [
+      { id: 'home', label: 'Главная' },
+      { id: 'about', label: 'О школе' },
+      { id: 'programs', label: 'Программы' },
+      { id: 'gallery', label: 'Галерея' },
+      { id: 'teachers', label: 'Педагоги' },
+      { id: 'news', label: 'Новости' },
+      { id: 'contact', label: 'Контакты' },
+    ];
+
+    const desktopMenu = document.getElementById('desktop-menu');
+    const mobileNav = document.getElementById('mobile-nav');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const toggleButton = document.getElementById('menu-toggle');
+    let currentSection = 'home';
+
+    // Создаем пункты меню
+    menuItems.forEach(item => {
+      const btnDesktop = document.createElement('button');
+      btnDesktop.className = `px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-gray-700 hover:bg-gray-100`;
+      btnDesktop.textContent = item.label;
+      btnDesktop.onclick = () => scrollToSection(item.id);
+      desktopMenu.appendChild(btnDesktop);
+
+      const btnMobile = btnDesktop.cloneNode(true);
+      btnMobile.className = `block w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200 text-gray-700 hover:bg-gray-100`;
+      mobileNav.appendChild(btnMobile);
+    });
+
+    // Переключение мобильного меню
+    toggleButton.onclick = () => {
+      const icon = toggleButton.querySelector('i');
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      if (isOpen) {
+        mobileMenu.classList.add('hidden');
+        icon.setAttribute('data-lucide', 'menu');
+      } else {
+        mobileMenu.classList.remove('hidden');
+        icon.setAttribute('data-lucide', 'x');
+      }
+      lucide.createIcons();
+    };
+
+    // Плавная прокрутка
+    function scrollToSection(id) {
+      const section = document.getElementById(id);
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth' });
+        currentSection = id;
+        highlightActive();
+        mobileMenu.classList.add('hidden');
+        toggleButton.querySelector('i').setAttribute('data-lucide', 'menu');
+        lucide.createIcons();
+      }
+    }
+
+    // Подсветка активного раздела
+    function highlightActive() {
+      document.querySelectorAll('#desktop-menu button, #mobile-nav button').forEach(btn => {
+        if (btn.textContent === menuItems.find(i => i.id === currentSection)?.label) {
+          btn.classList.add('bg-blue-600', 'text-white');
+          btn.classList.remove('text-gray-700', 'hover:bg-gray-100');
+        } else {
+          btn.classList.remove('bg-blue-600', 'text-white');
+          btn.classList.add('text-gray-700', 'hover:bg-gray-100');
+        }
+      });
+    }
+
+    highlightActive();
+
+    // ========== ABOUT SECTION ==========
+    const values = [
+      {
+        icon: 'target',
+        title: 'Качество образования',
+        description: 'Современные методики преподавания и индивидуальный подход к каждому ученику'
+      },
+      {
+        icon: 'heart',
+        title: 'Забота и поддержка',
+        description: 'Комфортная атмосфера и психологическое сопровождение на всех этапах обучения'
+      },
+      {
+        icon: 'lightbulb',
+        title: 'Инновации',
+        description: 'Использование современных технологий и интерактивных методов обучения'
+      },
+      {
+        icon: 'trophy',
+        title: 'Достижения',
+        description: 'Высокие результаты на олимпиадах и конкурсах регионального и федерального уровня'
+      },
+    ];
+
+    const valuesContainer = document.getElementById('values-container');
+    values.forEach(v => {
+      const card = document.createElement('div');
+      card.className = "group bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 hover:border-blue-200 transform hover:-translate-y-1";
+      card.innerHTML = `
+        <div class="bg-gradient-to-br from-blue-500 to-cyan-500 w-14 h-14 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+          <i data-lucide="${v.icon}" class="w-7 h-7 text-white"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-900 mb-3">${v.title}</h3>
+        <p class="text-gray-600 leading-relaxed">${v.description}</p>
+      `;
+      valuesContainer.appendChild(card);
+    });
+
+    // ========== PROGRAMS SECTION ==========
+    const programs = [
+      {
+        icon: 'book-open',
+        title: 'Основная программа',
+        description: 'Полный курс общеобразовательных дисциплин по федеральным стандартам с углубленным изучением профильных предметов',
+        color: 'from-blue-500 to-blue-600',
+      },
+      {
+        icon: 'laptop',
+        title: 'IT и робототехника',
+        description: 'Программирование, 3D-моделирование, робототехника и создание мобильных приложений',
+        color: 'from-cyan-500 to-cyan-600',
+      },
+      {
+        icon: 'globe',
+        title: 'Иностранные языки',
+        description: 'Углубленное изучение английского, немецкого и французского языков с носителями',
+        color: 'from-green-500 to-green-600',
+      },
+      {
+        icon: 'flask-conical',
+        title: 'Естественные науки',
+        description: 'Углубленная подготовка по физике, химии и биологии с практическими занятиями в лабораториях',
+        color: 'from-orange-500 to-orange-600',
+      },
+      {
+        icon: 'palette',
+        title: 'Творческие студии',
+        description: 'Изобразительное искусство, дизайн, театральная студия и современная хореография',
+        color: 'from-pink-500 to-pink-600',
+      },
+      {
+        icon: 'music',
+        title: 'Музыкальное развитие',
+        description: 'Обучение игре на музыкальных инструментах, вокал и музыкальная теория',
+        color: 'from-purple-500 to-purple-600',
+      },
+    ];
+
+    const programsContainer = document.getElementById('programs-container');
+    programs.forEach(program => {
+      const card = document.createElement('div');
+      card.className = "group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 hover:border-transparent transform hover:-translate-y-2";
+      card.innerHTML = `
+        <div class="h-2 bg-gradient-to-r ${program.color}"></div>
+        <div class="p-8">
+          <div class="bg-gradient-to-br ${program.color} w-14 h-14 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+            <i data-lucide="${program.icon}" class="w-7 h-7 text-white"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">${program.title}</h3>
+          <p class="text-gray-600 leading-relaxed">${program.description}</p>
+          <button class="mt-6 text-blue-600 font-semibold hover:text-blue-700 transition-colors flex items-center gap-2 group-hover:gap-3">
+            Подробнее
+            <span class="transition-all">→</span>
+          </button>
+        </div>
+      `;
+      programsContainer.appendChild(card);
+    });
+
+    // ========== GALLERY SECTION ==========
+    const galleryItems = [
+      { 
+        title: 'Современные классы', 
+        category: 'Инфраструктура',
+        image: 'images/gallery/class.jpg'
+      },
+      { 
+        title: 'Научная лаборатория', 
+        category: 'Образование',
+        image: 'images/gallery/lab.jpg'
+      },
+      { 
+        title: 'Спортивный зал', 
+        category: 'Спорт',
+        image: 'images/gallery/gym.jpg'
+      },
+      { 
+        title: 'Библиотека', 
+        category: 'Инфраструктура',
+        image: 'images/gallery/library.jpg'
+      },
+      { 
+        title: 'Актовый зал', 
+        category: 'Мероприятия',
+        image: 'images/gallery/hall.jpg'
+      },
+      { 
+        title: 'Столовая', 
+        category: 'Инфраструктура',
+        image: 'images/gallery/canteen.jpg'
+      },
+      { 
+        title: 'IT-класс', 
+        category: 'Технологии',
+        image: 'images/gallery/it-class.jpg'
+      },
+      { 
+        title: 'Творческая студия', 
+        category: 'Творчество',
+        image: 'images/gallery/studio.jpg'
+      },
+    ];
+
+    const galleryContainer = document.getElementById('gallery-container');
+    galleryItems.forEach(item => {
+      const card = document.createElement('div');
+      card.className = `group relative rounded-2xl overflow-hidden aspect-square cursor-pointer hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 gallery-item`;
+      
+      card.innerHTML = `
+        <img src="${item.image}" alt="${item.title}" 
+             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 gallery-image"
+             onerror="handleImageError(this, '${item.title}', '${item.category}')">
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-600 to-cyan-600 opacity-0 group-hover:opacity-90 transition-opacity duration-300 flex items-center justify-center">
+          <div class="text-white text-center p-6">
+            <i data-lucide="zoom-in" class="w-12 h-12 mx-auto mb-3"></i>
+            <h3 class="text-xl font-bold mb-2">${item.title}</h3>
+            <p class="text-blue-100">${item.category}</p>
+          </div>
+        </div>
+      `;
+      
+      galleryContainer.appendChild(card);
+    });
+
+    // Функция если фото не загрузилось
+    function handleImageError(img, title, category) {
+      img.style.display = 'none';
+      img.parentNode.innerHTML = `
+        <div class="w-full h-full bg-gradient-to-br from-blue-100 to-cyan-100 flex items-center justify-center image-fallback">
+          <div class="text-center p-6">
+            <i data-lucide="image" class="w-16 h-16 text-blue-600 mx-auto mb-3"></i>
+            <h3 class="text-lg font-semibold text-gray-800">${title}</h3>
+            <p class="text-sm text-gray-600 mt-1">${category}</p>
+            <p class="text-xs text-gray-500 mt-2">Фото скоро будет добавлено</p>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // ========== TEACHERS SECTION ==========
+// ========== TEACHERS SECTION ==========
+const teachersData = [
+    {
+        name: 'Вересова Алёна Валерьевна',
+        position: 'Директор школы, учитель математики',
+        experience: '10 лет',
+        achievements: 'Заслуженный учитель РК',
+        photo: 'images/teachers/veresova.jpg'
+    },
+    {
+        name: 'Смирнов Андрей Викторович',
+        position: 'Учитель информатики',
+        experience: '9 лет',
+        achievements: 'Победитель конкурса "Учитель года"',
+        photo: 'images/teachers/smirnov.jpg'
+    },
+    {
+        name: 'Кожабекова Жанель Ғалымжанқызы',
+        position: 'Учитель английского языка',
+        experience: '2 года',
+        achievements: 'Кембриджский сертификат CPE',
+        photo: 'images/teachers/kozhabekova.jpeg'
+    },
+    {
+        name: 'Маренов Эмиль Данилович',
+        position: 'Учитель физики',
+        experience: '20 лет',
+        achievements: 'Кандидат физико-математических наук',
+        photo: 'images/teachers/marenov.jpg'
+    },
+    {
+        name: 'Лейтнер Дарина Романова',
+        position: 'Учитель литературы',
+        experience: '22 года',
+        achievements: 'Почетный работник образования',
+        photo: 'images/teachers/leitner.jpg'
+    },
+    {
+        name: 'Соколов Игорь Николаевич',
+        position: 'Учитель физкультуры',
+        experience: '20 лет',
+        achievements: 'Мастер спорта по легкой атлетике',
+        photo: 'images/teachers/sokolov.jpg'
+    },
+];
+
+const teachersContainer = document.getElementById('teachers-container');
+
+// Создаем карточки учителей
+teachersData.forEach(teacher => {
+    const card = document.createElement('div');
+    card.className = "group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 transform hover:-translate-y-2";
+    
+    card.innerHTML = `
+        <div class="h-48 relative overflow-hidden bg-gray-100">
+            <img src="${teacher.photo}" alt="${teacher.name}" 
+                 class="w-full h-full object-cover object-top"
+                 style="object-position: center 20%"
+                 onerror="this.parentNode.innerHTML='<div class=\"w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-500 to-cyan-500\"><div class=\"text-white text-center\"><i data-lucide=\"user\" class=\"w-16 h-16 mx-auto mb-2\"></i><p class=\"text-sm font-medium\">${teacher.name.split(' ')[0]}</p></div></div>'; lucide.createIcons()">
+        </div>
+        <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-900 mb-2">${teacher.name}</h3>
+            <p class="text-blue-600 font-medium mb-4">${teacher.position}</p>
+            <div class="space-y-2 text-sm text-gray-600">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="book-open" class="w-4 h-4 text-blue-500"></i>
+                    <span>Стаж: ${teacher.experience}</span>
+                </div>
+                <div class="flex items-start gap-2">
+                    <i data-lucide="award" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i>
+                    <span>${teacher.achievements}</span>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    teachersContainer.appendChild(card);
+});
+
+// Инициализируем иконки для учителей
+lucide.createIcons();
+    // ========== NEWS SECTION ==========
+    const news = [
+      {
+        date: '15 октября 2025',
+        title: 'Победа в региональной олимпиаде по математике',
+        description: 'Ученики 9-11 классов заняли призовые места на региональном этапе Казахстанской олимпиады школьников.',
+        category: 'Достижения',
+        icon: 'trophy'
+      },
+      {
+        date: '10 октября 2025',
+        title: 'День открытых дверей',
+        description: 'Приглашаем будущих первоклассников и их родителей на экскурсию по школе и встречу с педагогами.',
+        category: 'Мероприятия',
+        icon: 'calendar'
+      },
+      {
+        date: '5 октября 2025',
+        title: 'Новый IT-класс открыт',
+        description: 'В школе появился современный компьютерный класс с новейшим оборудованием для изучения программирования.',
+        category: 'Инфраструктура',
+        icon: 'monitor'
+      },
+      {
+        date: '28 сентября 2025',
+        title: 'Спортивные достижения',
+        description: 'Школьная команда по баскетболу стала победителем городских соревнований среди школ.',
+        category: 'Спорт',
+        icon: 'medal'
+      },
+      {
+        date: '20 сентября 2025',
+        title: 'Театральная постановка',
+        description: 'Школьный театр представил премьеру спектакля, который получил высокие оценки зрителей.',
+        category: 'Творчество',
+        icon: 'drama'
+      },
+      {
+        date: '15 сентября 2025',
+        title: 'Начало нового учебного года',
+        description: 'Торжественная линейка, посвященная Дню знаний, собрала более 800 учеников и их родителей.',
+        category: 'События',
+        icon: 'graduation-cap'
+      },
+    ];
+
+    const getCategoryColor = (category) => {
+      const colors = {
+        'Достижения': 'bg-green-100 text-green-700',
+        'Мероприятия': 'bg-blue-100 text-blue-700',
+        'Инфраструктура': 'bg-orange-100 text-orange-700',
+        'Спорт': 'bg-red-100 text-red-700',
+        'Творчество': 'bg-purple-100 text-purple-700',
+        'События': 'bg-cyan-100 text-cyan-700',
+      };
+      return colors[category] || 'bg-gray-100 text-gray-700';
+    };
+
+    const newsContainer = document.getElementById('news-container');
+    news.forEach(item => {
+      const card = document.createElement('div');
+      card.className = "group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 transform hover:-translate-y-2";
+      card.innerHTML = `
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold ${getCategoryColor(item.category)}">
+              ${item.category}
+            </span>
+            <div class="flex items-center gap-2 text-sm text-gray-500">
+              <i data-lucide="calendar" class="w-4 h-4"></i>
+              <span>${item.date}</span>
+            </div>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">
+            ${item.title}
+          </h3>
+          <p class="text-gray-600 leading-relaxed mb-4">
+            ${item.description}
+          </p>
+          <button class="text-blue-600 font-semibold hover:text-blue-700 transition-colors flex items-center gap-2 group-hover:gap-3">
+            Читать далее
+            <i data-lucide="arrow-right" class="w-4 h-4 transition-all"></i>
+          </button>
+        </div>
+      `;
+      newsContainer.appendChild(card);
+    });
+
+    // Инициализируем все иконки
+    lucide.createIcons();
+  </script>
+
+</body>
+</html>
